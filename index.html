@@ -186,9 +186,19 @@ td input{min-height:40px}
     <div id="p3-lifts"></div>
     <p class="mut" style="margin-top:10px;font-size:14px">Mocy nie trenuj na zmęczeniu: rób ją na początku treningu, 1–2 razy w tygodniu na każdy bój. 1RM szacuję wzorem Epleya z Twoich zapisanych serii, chyba że wpiszesz go sam.</p>
    </div>
+   <div class="card" style="margin-top:26px" id="ppl">
+    <h3>Push / Pull / Legs</h3>
+    <p class="mut">Podział na trzy dni: <b>Push</b> to ćwiczenia pchające (klatka, barki, triceps), <b>Pull</b> przyciągające (plecy, biceps, tył barków), <b>Legs</b> nogi i pośladki. Najlepiej trenuj każdą partię 2 razy w tygodniu i celuj w 10–20 serii na partię tygodniowo. Przy 6 dniach w tygodniu, jeśli nie nadążasz z regeneracją, pomiń ostatnie ćwiczenie dnia albo zrób o jedną serię mniej.</p>
+    <div class="chips" id="ppl-days"></div>
+    <div class="chips" id="ppl-freq" style="margin-top:8px"></div>
+    <p id="ppl-week" style="margin:10px 0"></p>
+    <div id="ppl-list"></div>
+    <div class="row" style="margin-top:10px"><button class="p" id="ppl-add" style="flex:0 0 auto">Wstaw cały dzień do treningu</button><span class="mut" id="ppl-msg"></span></div>
+    <p class="mut" style="margin-top:10px;font-size:14px">Progresja: kończ serię 1–2 powtórzenia przed upadkiem mięśniowym. Gdy we wszystkich seriach zrobisz górną granicę powtórzeń, dodaj 2,5 kg w ćwiczeniach na górę ciała i 5 kg na nogi. Przy wstawianiu dnia podpowiadam ciężar z Twojego ostatniego treningu.</p>
+   </div>
    <h3 style="margin-top:26px">Atlas ćwiczeń</h3>
    <p class="mut">Zdjęcia pokazują pozycję startową i końcową. Stuknij „Dodaj”, żeby wstawić ćwiczenie do dzisiejszego treningu.</p>
-   <div class="atlas" id="atlas"></div>
+   <div id="atlas"></div>
   </div>
   <div>
    <div class="card">
@@ -669,13 +679,60 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ---------- zdjęcia ćwiczeń (free-exercise-db, domena publiczna) ---------- */
-const IMG={'Wyskok z przysiadu':'plyo/Freehand_Jump_Squat','Pompki z wybiciem':'plyo/Plyo_Push-up','Skok w dal z miejsca':'plyo/Standing_Long_Jump','Przysiad ze sztangą':'Barbell_Full_Squat','Martwy ciąg':'Barbell_Deadlift','Wyciskanie leżąc':'Barbell_Bench_Press_-_Medium_Grip','Wyciskanie żołnierskie':'Standing_Military_Press','Wiosłowanie sztangą':'Bent_Over_Barbell_Row','Podciąganie na drążku':'Pullups','Hip thrust':'Barbell_Hip_Thrust','Wykroki':'Dumbbell_Lunges','Uginanie ramion':'Barbell_Curl','Prostowanie ramion na wyciągu':'Triceps_Pushdown','Wyciskanie hantli skos':'Incline_Dumbbell_Press','Przysiad bułgarski':'Split_Squat_with_Dumbbells','Rumuński martwy ciąg':'Romanian_Deadlift','Pompki na poręczach':'Parallel_Bar_Dip',
+const IMG={'Wyskok z przysiadu':'plyo/Freehand_Jump_Squat','Pompki z wybiciem':'plyo/Plyo_Push-up','Skok w dal z miejsca':'plyo/Standing_Long_Jump','Przysiad ze sztangą':'Barbell_Full_Squat','Martwy ciąg':'Barbell_Deadlift','Wyciskanie leżąc':'Barbell_Bench_Press_-_Medium_Grip','Wyciskanie żołnierskie':'Standing_Military_Press','Wiosłowanie sztangą':'Bent_Over_Barbell_Row','Podciąganie na drążku':'Pullups','Hip thrust':'Barbell_Hip_Thrust','Wykroki':'Dumbbell_Lunges','Uginanie ramion':'Barbell_Curl','Prostowanie ramion na wyciągu':'Triceps_Pushdown','Wyciskanie hantli skos':'Incline_Dumbbell_Press','Przysiad bułgarski':'Split_Squat_with_Dumbbells','Rumuński martwy ciąg':'Romanian_Deadlift','Pompki na poręczach':'Parallel_Bar_Dip','Wyciskanie hantli siedząc':'Seated_Dumbbell_Press','Unoszenie hantli bokiem':'Side_Lateral_Raise','Rozpiętki na bramie':'Cable_Crossover','Francuskie wyciskanie':'EZ-Bar_Skullcrusher','Wyciskanie wąskim chwytem':'Close-Grip_Barbell_Bench_Press','Wyciskanie hantli leżąc':'Dumbbell_Bench_Press','Pompki':'Pushups','Ściąganie drążka wyciągu':'Wide-Grip_Lat_Pulldown','Wiosłowanie hantlem':'One-Arm_Dumbbell_Row','Wiosłowanie na wyciągu siedząc':'Seated_Cable_Rows','Face pull':'Face_Pull','Szrugsy':'Barbell_Shrug','Uginanie młotkowe':'Hammer_Curls','Odwrotne rozpiętki':'Reverse_Flyes','Przysiad przedni':'Front_Barbell_Squat','Wypychanie nogami na suwnicy':'Leg_Press','Prostowanie nóg na maszynie':'Leg_Extensions','Uginanie nóg leżąc':'Lying_Leg_Curls','Wspięcia na palce stojąc':'Standing_Calf_Raises','Przysiad goblet':'kb/Goblet_Squat',
  'Podciągnięcia (pełne)':'Pullups','Z gumą oporową':'Band_Assisted_Pull-Up','Australijskie (niski drążek)':'Inverted_Row','3–5 powtórzeń na rundę':'Pullups','Pompki (pełne)':'Pushups','Dłonie na podwyższeniu':'Incline_Push-Up','Przysiady':'Bodyweight_Squat',
  lyd:'Standing_Dumbbell_Calf_Raise',most:'Single_Leg_Glute_Bridge',wyk:'Dumbbell_Lunges',kop:'Side_Bridge',bio:'Hip_Flexion_with_Band',mtp:'Rack_Pulls',sci:'Linear_Acceleration_Wall_Drill'};
 const IMGN={lyd:'Na zdjęciu wersja z prostym kolanem. W izometrii lekko ugnij kolano i zatrzymaj się w górze.',most:'W izometrii zatrzymaj biodra w górnej pozycji.',wyk:'Zatrzymaj się w dolnej pozycji wykroku.',kop:'Zdjęcie pokazuje deskę boczną. W wersji kopenhaskiej górna noga leży na ławce.',bio:'Zatrzymaj kolano w górze i trzymaj.',mtp:'Podobny ruch: ciąg z klatki. W izometrii sztanga jest zablokowana na zabezpieczeniach.',sci:'Zatrzymaj się w pozycji startowej i pchaj maksymalnie.'};
 const pic=(k,alt)=>IMG[k]?`<img class="exi" loading="lazy" src="img/${IMG[k]}.jpg" alt="${esc(alt||k)}: pozycja startowa i końcowa">`:'';
+
+/* ---------- Push / Pull / Legs ---------- */
+const EN={'Wyciskanie leżąc':'barbell bench press','Wyciskanie hantli skos':'incline dumbbell press','Wyciskanie żołnierskie':'overhead press','Unoszenie hantli bokiem':'dumbbell lateral raise','Rozpiętki na bramie':'cable crossover','Pompki na poręczach':'chest dips','Prostowanie ramion na wyciągu':'triceps pushdown','Wyciskanie hantli siedząc':'seated dumbbell shoulder press','Wyciskanie hantli leżąc':'dumbbell bench press','Francuskie wyciskanie':'ez bar skull crusher','Wyciskanie wąskim chwytem':'close grip bench press','Pompki':'push up','Podciąganie na drążku':'pull up','Wiosłowanie sztangą':'barbell bent over row','Ściąganie drążka wyciągu':'lat pulldown','Wiosłowanie na wyciągu siedząc':'seated cable row','Face pull':'face pull','Uginanie ramion':'barbell curl','Uginanie młotkowe':'hammer curl','Wiosłowanie hantlem':'one arm dumbbell row','Szrugsy':'barbell shrug','Odwrotne rozpiętki':'reverse dumbbell fly','Martwy ciąg':'deadlift','Przysiad ze sztangą':'barbell back squat','Rumuński martwy ciąg':'romanian deadlift','Wypychanie nogami na suwnicy':'leg press','Przysiad bułgarski':'bulgarian split squat','Uginanie nóg leżąc':'lying leg curl','Prostowanie nóg na maszynie':'leg extension','Wspięcia na palce stojąc':'standing calf raise','Przysiad przedni':'front squat','Hip thrust':'barbell hip thrust','Wykroki':'dumbbell lunges','Przysiad goblet':'goblet squat'};
+const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent((EN[n]||n)+' proper form');
+const PPL={
+ push:{n:'Push',m:'klatka, barki, triceps',ex:[
+  ['Wyciskanie leżąc',4,'6–8','2–3 min','Łopatki ściągnięte, stopy w podłodze, sztanga do dolnej części klatki.'],
+  ['Wyciskanie hantli skos',3,'8–10','2 min','Ławka 30°, łokcie około 45° od tułowia.'],
+  ['Wyciskanie żołnierskie',3,'6–8','2–3 min','Pośladki i brzuch napięte, nie odchylaj się do tyłu.'],
+  ['Unoszenie hantli bokiem',3,'12–15','60–90 s','Łokcie lekko ugięte, unoś do wysokości barków, bez bujania.'],
+  ['Rozpiętki na bramie',3,'12–15','60–90 s','Ręce prowadź łukiem, zatrzymaj ruch na sekundę w środku.'],
+  ['Pompki na poręczach',3,'8–12','2 min','Lekko pochyl tułów, schodź do kąta 90° w łokciach.'],
+  ['Prostowanie ramion na wyciągu',3,'10–15','60–90 s','Łokcie przy bokach, ruch tylko w stawie łokciowym.']],
+  more:['Wyciskanie hantli siedząc','Wyciskanie hantli leżąc','Wyciskanie wąskim chwytem','Francuskie wyciskanie','Pompki']},
+ pull:{n:'Pull',m:'plecy, biceps, tył barków',ex:[
+  ['Podciąganie na drążku',4,'6–10','2–3 min','Zacznij z pełnego zwisu, broda nad drążek, bez wymachów.'],
+  ['Wiosłowanie sztangą',4,'6–8','2–3 min','Plecy proste, tułów około 45°, sztanga do pępka.'],
+  ['Ściąganie drążka wyciągu',3,'8–12','2 min','Drążek do górnej części klatki, łokcie w dół i do tyłu.'],
+  ['Wiosłowanie na wyciągu siedząc',3,'10–12','90 s','Klatka do przodu, ściągnij łopatki na końcu ruchu.'],
+  ['Face pull',3,'12–15','60–90 s','Linka do wysokości oczu, łokcie wysoko, dłonie na zewnątrz.'],
+  ['Uginanie ramion',3,'8–12','90 s','Łokcie nieruchomo przy tułowiu, opuszczaj powoli.'],
+  ['Uginanie młotkowe',3,'10–12','60–90 s','Chwyt neutralny, kciuki do góry.']],
+  more:['Wiosłowanie hantlem','Martwy ciąg','Szrugsy','Odwrotne rozpiętki']},
+ legs:{n:'Legs',m:'uda, pośladki, łydki',ex:[
+  ['Przysiad ze sztangą',4,'5–8','3 min','Kolana w linii palców, schodź co najmniej do równoległej.'],
+  ['Rumuński martwy ciąg',3,'8–10','2–3 min','Biodra do tyłu, sztanga blisko nóg, plecy proste.'],
+  ['Wypychanie nogami na suwnicy',3,'10–12','2 min','Nie odrywaj bioder od oparcia, nie blokuj kolan.'],
+  ['Przysiad bułgarski',3,'8–10 / noga','90 s','Tylna stopa na ławce, przednie kolano nad stopą.'],
+  ['Uginanie nóg leżąc',3,'10–15','60–90 s','Biodra docisnięte do ławki, opuszczaj powoli.'],
+  ['Prostowanie nóg na maszynie',3,'12–15','60–90 s','Zatrzymaj się na sekundę na górze.'],
+  ['Wspięcia na palce stojąc',4,'10–15','60 s','Pełny zakres: głęboko w dół, pauza na górze.']],
+  more:['Przysiad przedni','Hip thrust','Wykroki','Przysiad goblet']}};
+const PFREQ={3:['3 dni w tygodniu','Pon: Push · Śr: Pull · Pt: Legs. Każda partia raz w tygodniu: dobre na start.'],6:['6 dni w tygodniu','Pon: Push · Wt: Pull · Śr: Legs · Czw: Push · Pt: Pull · Sob: Legs · Nd: odpoczynek. Każda partia 2 razy w tygodniu.'],4:['4 dni w tygodniu','Pon: Push · Wt: Pull · Czw: Legs · Pt: Push, kolejny tydzień zaczynasz od Pull. Każda partia co 4–5 dni.']};
+let ppl=lsGet('tm_ppl',{d:'push',f:6});
+function lastKg(n){const ws=kind('workout').sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);for(const w of ws){const e=w.ex.find(x=>x.name===n);if(e&&e.sets.length)return Math.max(...e.sets.map(s=>s.kg))}return ''}
+function renderPPL(){
+ const D=PPL[ppl.d];
+ $('#ppl-days').innerHTML=Object.entries(PPL).map(([k,v])=>`<button class="s ${k===ppl.d?'p':''}" aria-pressed="${k===ppl.d}" data-d="${k}">${v.n}<small style="opacity:.8"> · ${v.m}</small></button>`).join('');
+ $('#ppl-freq').innerHTML=Object.entries(PFREQ).map(([k,v])=>`<button class="s ${+k===ppl.f?'p':''}" aria-pressed="${+k===ppl.f}" data-f="${k}">${v[0]}</button>`).join('');
+ $('#ppl-week').textContent=PFREQ[ppl.f][1];
+ $('#ppl-list').innerHTML=D.ex.map(([n,se,re,rest,cue])=>`<div class="ex">${pic(n)}<div class="exh"><b>${esc(n)}</b><span class="pill">${se} × ${re}</span></div><p style="margin:4px 0">${esc(cue)}</p><p class="mut" style="margin:0;font-size:14px">Przerwa: ${rest} · <a href="${yt(n)}" target="_blank" rel="noopener">Zobacz technikę na YouTube ↗</a></p></div>`).join('');
+}
+$('#ppl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.d){ppl.d=b.dataset.d;lsSet('tm_ppl',ppl);renderPPL();$('#ppl-msg').textContent=''}
+ if(b.dataset.f){ppl.f=+b.dataset.f;lsSet('tm_ppl',ppl);renderPPL()}
+ if(b.id==='ppl-add'){const D=PPL[ppl.d];D.ex.forEach(([n,se])=>{const kg=lastKg(n);draft.ex.push({name:n,sets:Array.from({length:se},()=>({reps:'',kg:kg===''?'':String(kg)}))})});saveDraft();renderEx();$('#ppl-msg').textContent=`Wstawiono dzień ${D.n}: ${D.ex.length} ćwiczeń. Wpisz powtórzenia i zapisz trening.`;$('#w-ex')?.scrollIntoView?.({block:'start'})}});
+
 /* ---------- trening siłowy ---------- */
-const EX=['Przysiad ze sztangą','Martwy ciąg','Wyciskanie leżąc','Wyciskanie żołnierskie','Wiosłowanie sztangą','Podciąganie na drążku','Hip thrust','Wykroki','Uginanie ramion','Prostowanie ramion na wyciągu','Wyciskanie hantli skos','Przysiad bułgarski','Rumuński martwy ciąg','Pompki na poręczach'];
+const EX=['Przysiad ze sztangą','Martwy ciąg','Wyciskanie leżąc','Wyciskanie żołnierskie','Wiosłowanie sztangą','Podciąganie na drążku','Hip thrust','Wykroki','Uginanie ramion','Prostowanie ramion na wyciągu','Wyciskanie hantli skos','Przysiad bułgarski','Rumuński martwy ciąg','Pompki na poręczach','Wyciskanie hantli siedząc','Wyciskanie hantli leżąc','Wyciskanie wąskim chwytem','Francuskie wyciskanie','Pompki','Unoszenie hantli bokiem','Rozpiętki na bramie','Ściąganie drążka wyciągu','Wiosłowanie na wyciągu siedząc','Face pull','Uginanie młotkowe','Wiosłowanie hantlem','Szrugsy','Odwrotne rozpiętki','Przysiad przedni','Wypychanie nogami na suwnicy','Uginanie nóg leżąc','Prostowanie nóg na maszynie','Wspięcia na palce stojąc','Przysiad goblet'];
 let draft=lsGet('tm_draft',{date:today(),ex:[]});
 const saveDraft=()=>lsSet('tm_draft',draft);
 function renderEx(){
@@ -702,7 +759,10 @@ $('#w-save').onclick=()=>{
  if(!ex.length){$('#w-sum').textContent='Wpisz co najmniej jedną serię z powtórzeniami.';return}
  put({kind:'workout',date:draft.date||today(),ex});draft={date:today(),ex:[]};saveDraft();renderEx();$('#w-sum').textContent='Zapisano trening.';
 };
-$('#atlas').innerHTML=EX.map((n,i)=>`<div class="tile">${pic(n)}<div class="exh"><b>${esc(n)}</b><button class="s" data-n="${i}">Dodaj</button></div></div>`).join('');
+{const tile=n=>`<div class="tile">${pic(n)}<div class="exh"><b>${esc(n)}</b><button class="s" data-n="${EX.indexOf(n)}">Dodaj</button></div><a href="${yt(n)}" target="_blank" rel="noopener" style="font-size:13px">Technika na YouTube ↗</a></div>`;
+ const used=new Set();const groups=Object.values(PPL).map(g=>{const ns=g.ex.map(x=>x[0]).concat(g.more);ns.forEach(n=>used.add(n));return [g.n+': '+g.m,ns]});
+ const rest=EX.filter(n=>!used.has(n));if(rest.length)groups.push(['Inne',rest]);
+ $('#atlas').innerHTML=groups.map(([h,ns])=>`<h4 style="margin:18px 0 8px;font-size:17px">${esc(h)}</h4><div class="atlas">${ns.map(tile).join('')}</div>`).join('')}
 $('#atlas').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;draft.ex.push({name:EX[+b.dataset.n],sets:[{reps:'',kg:''}]});saveDraft();renderEx();$('#w-ex').lastElementChild?.scrollIntoView?.({block:'center'})};
 $('#w-clear').onclick=()=>{draft={date:today(),ex:[]};saveDraft();renderEx()};
 function renderWork(){
@@ -1519,7 +1579,7 @@ const remSave=()=>put({kind:'remind',id:'remind',on:$('#rem-on').value==='1',day
 addEventListener('hashchange',renderRemind);
 
 /* ---------- start ---------- */
-function renderAll(){renderPL3();renderKbHist();renderSprint();renderPlyoHist();renderWork();renderCindyHist();renderIsoHist();renderSleep();renderPhases();loadProfile();calc();renderBody();renderRemind()}
+function renderAll(){renderPPL();renderPL3();renderKbHist();renderSprint();renderPlyoHist();renderWork();renderCindyHist();renderIsoHist();renderSleep();renderPhases();loadProfile();calc();renderBody();renderRemind()}
 const cs=lsGet('tm_cindy',null);if(cs){c.rounds=cs.rounds||0;c.step=cs.step||0}
 route();renderEx();renderIso();renderAll();drawClock();drawCindy();iReset();
 }
