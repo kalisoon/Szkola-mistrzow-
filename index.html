@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trening mistrzów</title>
+<title>Szkoła mistrzów</title>
 <meta name="claude:search" content="Aplikacja do treningu siłowego: dziennik ćwiczeń z seriami, powtórzeniami i ciężarem, programy trójboju (przysiad, wyciskanie, martwy ciąg) na siłę i moc, timer AMRAP 20 minut z licznikiem rund i skalowaniem ruchów oraz timer interwałowy treningu izometrycznego dla lekkoatletów i zakładka sprintu ze zdjęciami podbiegów, wieloskoków i skoków jednonóż, planem tygodnia i dziennikiem czasów, zakładka treningu z kettlami (siła, moc, EMOM z timerem, domyślnie 20 kg), zakładka plyometrii z planami dla trzech poziomów i licznikiem kontaktów z podłożem. Zawiera też okno żywieniowe (post przerywany 16:8) z licznikiem, licznik wypitej wody, pomiary ciała z wykresem postępu i cotygodniowym przypomnieniem (masa, obwody, tkanka tłuszczowa), dziennik jedzenia jak licznik kalorii (posiłki, baza produktów, kalorie liczone z makroskładników), dziennik snu z wykresem cykli i faz (N1, N2, N3, REM) oraz importem z zegarków i pierścieni (Apple Zdrowie, Samsung Health, Garmin, Oura, Fitbit, Whoop) oraz kalkulator kalorii, makro- i mikroskładników dla kobiet i mężczyzn. Każde ćwiczenie ma zdjęcie pozycji startowej i końcowej. Czerwono-biały, sportowy wygląd jak tablica na siłowni.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,7 +139,7 @@ td input{min-height:40px}
 </head>
 <body>
 <header><div class="wrap">
- <div class="top"><h1>Trening mistrzów</h1><div id="acct" hidden>
+ <div class="top"><h1>Szkoła mistrzów</h1><div id="acct" hidden>
   <button id="acct-btn" type="button" aria-expanded="false" aria-controls="acct-pan"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Moje konto</span></button>
   <div id="acct-pan" hidden>
    <h3>Moje konto</h3>
@@ -154,7 +154,7 @@ td input{min-height:40px}
 </div></header>
 
 <div id="auth" hidden><form id="au-form" class="au-box" novalidate>
- <h1>Trening mistrzów</h1><h2 id="au-h">Zaloguj się</h2>
+ <h1>Szkoła mistrzów</h1><h2 id="au-h">Zaloguj się</h2>
  <div id="au-mail-w"><label for="au-mail">E-mail</label><input id="au-mail" type="email" autocomplete="email" required></div>
  <div id="au-pw-w"><label for="au-pw">Hasło</label><input id="au-pw" type="password" autocomplete="current-password"></div>
  <div id="au-pw2-w" hidden><label for="au-pw2">Powtórz hasło</label><input id="au-pw2" type="password" autocomplete="new-password"></div>
@@ -1506,7 +1506,7 @@ function renderRemind(){
  const c=remCfg();if(!$('#rem-card').contains(document.activeElement)){$('#rem-day').value=c.day;$('#rem-time').value=c.time;$('#rem-on').value=c.on?'1':'0'}
  const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());d.setDate(d.getDate()+((c.day-d.getDay()+7)%7));
  const [hh,mm]=c.time.split(':'),st=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+hh+mm+'00',en=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad((+hh+1)%24)+mm+'00';
- $('#rem-gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pomiary ciała: waga, obwody, zdjęcie postępu')+'&details='+encodeURIComponent('Rano, na czczo, po toalecie. Wpisz wyniki w aplikacji Trening mistrzów, zakładka Pomiary.')+'&dates='+st+'/'+en+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+BYD[c.day]);
+ $('#rem-gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Pomiary ciała: waga, obwody, zdjęcie postępu')+'&details='+encodeURIComponent('Rano, na czczo, po toalecie. Wpisz wyniki w aplikacji Szkoła mistrzów, zakładka Pomiary.')+'&dates='+st+'/'+en+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+BYD[c.day]);
  const bs=kind('body').sort((a,b)=>b.date.localeCompare(a.date)),last=bs[0],ago=last?daysAgo(last.date):null;
  const snooze=lsGet('tm_rem_snooze','');
  const due=c.on&&snooze!==today()&&(ago===null?kind('workout').length+kind('food').length+kind('sleep').length>0:ago>=7||(n.getDay()===c.day&&ago>0&&ago>=5));

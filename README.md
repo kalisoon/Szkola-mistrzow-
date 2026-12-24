@@ -1,4 +1,4 @@
-# Trening mistrzów
+# Szkoła mistrzów
 
 Aplikacja w przeglądarce: trening siłowy, trójbój, kettlebell, plyometria, sprint, izometria, Cindy, sen, dieta, woda, okno żywieniowe i pomiary ciała.
 
