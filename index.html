@@ -24,7 +24,14 @@ header{background:var(--red);color:var(--onred)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;flex-wrap:wrap}
 h1{font-size:clamp(32px,6vw,48px);letter-spacing:.5px}
-#sync{font-size:13px;opacity:.9}
+#sync{font-size:13px}
+.top{flex-wrap:nowrap}.top h1{flex:1 1 auto}
+#acct{position:relative;flex:0 0 auto;margin-left:auto}
+#acct-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:7px 14px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px}
+#acct-btn[aria-expanded=true]{background:#fff;color:var(--red)}
+#acct-pan{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(320px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.25);display:grid;gap:8px}
+#acct-pan[hidden]{display:none}#acct-pw{display:grid;gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}#acct-pan input{width:100%}
+@media(max-width:420px){#acct-btn span{display:none}#acct-btn{padding:8px 10px}}
 nav{display:flex;gap:4px;padding-top:10px;overflow-x:auto}
 nav a{flex:none;color:var(--onred);text-decoration:none;font:700 19px "Barlow Condensed",sans-serif;padding:10px 16px;border-radius:10px 10px 0 0;min-height:44px}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
@@ -103,7 +110,7 @@ td input{min-height:40px}
 .au-box{width:min(420px,100%);display:grid;gap:12px}.au-box h1{color:var(--red);font-size:40px}.au-box input{width:100%}
 .au-links{display:flex;flex-direction:column;gap:6px}.au-links a{color:var(--red2)}.au-links a[hidden]{display:none}
 .au-ok{color:light-dark(#1b6e2e,#6fd38a)}.au-err{color:var(--red2);font-weight:600}
-#acct{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-size:14px}#acct[hidden]{display:none}
+#acct[hidden]{display:none}
 .plcount{background:var(--card);border-radius:14px;padding:14px;margin:14px 0 4px}
 .plimg{width:120px;height:auto;border-radius:8px;flex:none;background:#fff}.vlink{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--red2)}
 .plex{border-top:1px solid var(--line);padding:14px 0}
@@ -132,7 +139,15 @@ td input{min-height:40px}
 </head>
 <body>
 <header><div class="wrap">
- <div class="top"><h1>Trening mistrzów</h1><span id="sync">Zapis: Twoje konto</span><span id="acct" hidden><span id="acct-mail"></span> <button id="acct-out" type="button">Wyloguj</button></span></div>
+ <div class="top"><h1>Trening mistrzów</h1><div id="acct" hidden>
+  <button id="acct-btn" type="button" aria-expanded="false" aria-controls="acct-pan"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Moje konto</span></button>
+  <div id="acct-pan" hidden>
+   <h3>Moje konto</h3>
+   <p class="mut" style="margin:0">Zalogowano jako</p><p id="acct-mail" style="margin:0 0 4px;font-weight:600;word-break:break-all"></p>
+   <p id="sync" class="mut" style="margin:0 0 8px;font-size:13px">Zapis: Twoje konto</p>
+   <form id="acct-pw" novalidate><label for="acct-p1">Nowe hasło</label><input id="acct-p1" type="password" autocomplete="new-password"><label for="acct-p2">Powtórz nowe hasło</label><input id="acct-p2" type="password" autocomplete="new-password"><button type="submit" class="btn">Zmień hasło</button><p id="acct-msg" role="status" style="margin:0"></p></form>
+   <button id="acct-out" type="button" class="btn y">Wyloguj się</button>
+  </div></div></div>
  <nav id="nav">
   <a href="#trening">Trening siłowy</a><a href="#cindy">Cindy · AMRAP 20</a><a href="#izometria">Izometria</a><a href="#sprint">Sprint</a><a href="#plyometria">Plyometria</a><a href="#kettle">Kettle</a><a href="#sen">Sen</a><a href="#dieta">Dieta</a><a href="#pomiary">Pomiary</a>
  </nav>
@@ -626,7 +641,15 @@ $('#au-form').addEventListener('submit',async e=>{
   else{const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;amsg('Hasło zmienione.',1);const {data}=await sb.auth.getSession();if(data.session)onLogin(data.session.user)}
  }catch(err){amsg(PLERR(err))}finally{b.disabled=false}
 });
-$('#acct-out').onclick=()=>sb.auth.signOut();
+$('#acct-out').onclick=()=>{acctOpen(false);sb.auth.signOut()};
+const acctOpen=o=>{$('#acct-pan').hidden=!o;$('#acct-btn').setAttribute('aria-expanded',o)};
+$('#acct-btn').onclick=e=>{e.stopPropagation();acctOpen($('#acct-pan').hidden)};
+document.addEventListener('click',e=>{if(!$('#acct').contains(e.target))acctOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')acctOpen(false)});
+$('#acct-pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#acct-p1').value,b=$('#acct-p2').value,m=$('#acct-msg');m.className='au-err';
+ if(a.length<8)return m.textContent='Hasło musi mieć co najmniej 8 znaków.';if(a!==b)return m.textContent='Hasła nie są takie same.';
+ const {error}=await sb.auth.updateUser({password:a});if(error){m.textContent=PLERR(error);return}
+ m.className='au-ok';m.textContent='Hasło zmienione.';$('#acct-p1').value=$('#acct-p2').value=''});
 if(sb){
  sb.auth.onAuthStateChange((ev,ses)=>{
   if(ev==='PASSWORD_RECOVERY'){$('#auth').hidden=false;authMode('newpw');return}
