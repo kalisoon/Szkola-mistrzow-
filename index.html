@@ -113,6 +113,9 @@ td input{min-height:40px}
 .au-links{display:flex;flex-direction:column;gap:6px}.au-links a{color:var(--red2)}.au-links a[hidden]{display:none}
 .au-ok{color:light-dark(#1b6e2e,#6fd38a)}.au-err{color:var(--red2);font-weight:600}
 #acct[hidden]{display:none}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:10px 14px;min-height:56px}
+.rk li.me{outline:2px solid var(--yel)}.rkn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:var(--soft)}
+.rknick{flex:1 1 auto;font-weight:700;overflow-wrap:anywhere}.rkd{flex:none;font-size:13px}.rkp{flex:none;font-family:Fredoka,sans-serif;font-size:18px;color:var(--red2)}
 .plcount{background:var(--card);border-radius:14px;padding:14px;margin:14px 0 4px}
 .plimg{width:120px;height:auto;border-radius:8px;flex:none;background:#fff}.vlink{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--red2)}
 .plex{border-top:1px solid var(--line);padding:14px 0}
@@ -220,7 +223,7 @@ a{color:var(--red2)}
    <button id="acct-out" type="button" class="btn y">Wyloguj się</button>
   </div></div></div>
  <nav id="nav">
-  <a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/></svg>Trening siłowy</a><a href="#cindy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Cindy · AMRAP 20</a><a href="#izometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11M4 20h16"/></svg>Izometria</a><a href="#sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a2 2 0 1 0 0 .1M9 21l3-6 3 2v4M6 12l3-3 4 1 3 3 3-1"/></svg>Sprint</a><a href="#plyometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 16V4M7 9l5-5 5 5"/></svg>Plyometria</a><a href="#kettle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0M7 9h10l1 3a6 6 0 1 1-12 0z"/></svg>Kettle</a><a href="#sen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Sen</a><a href="#dieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 6 4 10 7 10s7-4 7-10c0-5-5-6-7-3zM12 7c0-2 1-4 3-4"/></svg>Dieta</a><a href="#pomiary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Pomiary</a>
+  <a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/></svg>Trening siłowy</a><a href="#cindy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Cindy · AMRAP 20</a><a href="#izometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11M4 20h16"/></svg>Izometria</a><a href="#sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a2 2 0 1 0 0 .1M9 21l3-6 3 2v4M6 12l3-3 4 1 3 3 3-1"/></svg>Sprint</a><a href="#plyometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 16V4M7 9l5-5 5 5"/></svg>Plyometria</a><a href="#kettle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0M7 9h10l1 3a6 6 0 1 1-12 0z"/></svg>Kettle</a><a href="#sen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Sen</a><a href="#dieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 6 4 10 7 10s7-4 7-10c0-5-5-6-7-3zM12 7c0-2 1-4 3-4"/></svg>Dieta</a><a href="#pomiary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Pomiary</a><a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Ranking</a>
  </nav>
 </div></header>
 
@@ -541,6 +544,36 @@ a{color:var(--red2)}
  </details>
 </section>
 
+<section id="v-ranking" hidden>
+ <div class="grid">
+  <div>
+   <h2>Ranking mistrzów</h2>
+   <p class="mut">Osobne rankingi kobiet i mężczyzn, którzy trenują z aplikacją. Punkty liczą się za regularne treningi, nie za ciężar, więc każdy, młodszy i starszy, ma równe szanse.</p>
+   <div class="chips" id="rk-grp"><button class="s" data-grp="k">Kobiety</button><button class="s" data-grp="m">Mężczyźni</button></div>
+   <div class="chips" id="rk-per"><button class="s" data-per="month">Ten miesiąc</button><button class="s" data-per="total">Od początku</button></div>
+   <div id="rk-list" style="margin-top:14px"></div>
+  </div>
+  <div>
+   <div class="card" id="rk-me">
+    <h3>Twój udział</h3>
+    <div class="kpis" id="rk-kpi" style="margin:6px 0 12px"></div>
+    <div class="row">
+     <div style="flex:2 1 180px"><label for="rk-nick">Pseudonim w rankingu</label><input id="rk-nick" maxlength="20" autocomplete="nickname" placeholder="np. Szybki Kamil"></div>
+     <div style="flex:1 1 140px"><label for="rk-sex">Ranking</label><select id="rk-sex"><option value="k">Kobiety</option><option value="m">Mężczyźni</option></select></div>
+    </div>
+    <button class="p" id="rk-join" style="margin-top:10px">Dołącz do rankingu</button>
+    <p id="rk-msg" role="status" style="margin:8px 0 0"></p>
+    <button id="rk-leave" class="s" style="margin-top:10px" hidden>Wypisz mnie z rankingu</button>
+    <p class="mut" style="margin-top:12px;font-size:14px">Udział jest dobrowolny. Inni zobaczą tylko Twój pseudonim, ranking (kobiety lub mężczyźni), punkty i liczbę dni treningowych. Nie pokazujemy e-maila, ciężarów, pomiarów, snu ani diety.</p>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <h3>Jak zdobywać punkty</h3>
+    <ul class="cues" id="rk-rules"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="v-pomiary" hidden>
  <div class="grid">
   <div>
@@ -688,7 +721,7 @@ async function onLogin(user){
   const extra=items.filter(x=>!ids.has(x.id)).concat(old?old.filter(x=>!ids.has(x.id)):[]);
   if(extra.length)await sb.from('items').upsert(extra.map(x=>({user_id:uid,id:x.id,data:x})));
   if(old)localStorage.removeItem('tm_items');
-  items=remote.concat(extra.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i));persist();renderAll();syncMsg('Zapis: Twoje konto');
+  items=remote.concat(extra.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i));persist();renderAll();syncMsg('Zapis: Twoje konto');if(location.hash==='#ranking')rkLoad();
  }catch(e){syncMsg('Brak połączenia, dane z tej przeglądarki')}
 }
 function onLogout(){uid=null;items=[];renderAll();$('#acct').hidden=true;authMode('in');$('#auth').hidden=false}
@@ -742,7 +775,7 @@ if(sb){
 }else{items=lsGet('tm_items',[]);uid=null;syncMsg('Zapis: ta przeglądarka (brak konfiguracji konta)');$('#auth').hidden=true}
 
 /* ---------- routing ---------- */
-const views=['trening','cindy','izometria','sprint','plyometria','kettle','sen','dieta','pomiary'];
+const views=['trening','cindy','izometria','sprint','plyometria','kettle','sen','dieta','pomiary','ranking'];
 function route(){
  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'trening';
  views.forEach(n=>$('#v-'+n).hidden=n!==v);
@@ -756,6 +789,63 @@ const IMG={'Wyskok z przysiadu':'plyo/Freehand_Jump_Squat','Pompki z wybiciem':'
  lyd:'Standing_Dumbbell_Calf_Raise',most:'Single_Leg_Glute_Bridge',wyk:'Dumbbell_Lunges',kop:'Side_Bridge',bio:'Hip_Flexion_with_Band',mtp:'Rack_Pulls',sci:'Linear_Acceleration_Wall_Drill'};
 const IMGN={lyd:'Na zdjęciu wersja z prostym kolanem. W izometrii lekko ugnij kolano i zatrzymaj się w górze.',most:'W izometrii zatrzymaj biodra w górnej pozycji.',wyk:'Zatrzymaj się w dolnej pozycji wykroku.',kop:'Zdjęcie pokazuje deskę boczną. W wersji kopenhaskiej górna noga leży na ławce.',bio:'Zatrzymaj kolano w górze i trzymaj.',mtp:'Podobny ruch: ciąg z klatki. W izometrii sztanga jest zablokowana na zabezpieczeniach.',sci:'Zatrzymaj się w pozycji startowej i pchaj maksymalnie.'};
 const pic=(k,alt)=>IMG[k]?`<img class="exi" loading="lazy" src="img/${IMG[k]}.jpg" alt="${esc(alt||k)}: pozycja startowa i końcowa">`:'';
+
+
+/* ---------- ranking (kobiety / mężczyźni) ---------- */
+const RK={day:10,extraKind:5,extraMax:10,week:20,weekDays:3,kinds:['workout','cindy','iso','sprint','plyo','kb']};
+$('#rk-rules').innerHTML=`<li><b>${RK.day} pkt</b> za każdy dzień z treningiem (siłowy, Cindy, izometria, sprint, plyometria, kettle).</li><li><b>+${RK.extraKind} pkt</b> za każdy kolejny rodzaj treningu tego samego dnia, najwyżej +${RK.extraMax}.</li><li><b>+${RK.week} pkt</b> za tydzień (pon–nd) z co najmniej ${RK.weekDays} dniami treningowymi.</li><li>Ranking miesięczny zaczyna się od zera 1. dnia każdego miesiąca.</li>`;
+const monthKey=d=>d.slice(0,7);
+function rkScore(){
+ const days={};RK.kinds.forEach(k=>kind(k).forEach(x=>{if(x.date)(days[x.date]=days[x.date]||new Set()).add(k)}));
+ const pts=d=>RK.day+Math.min(RK.extraMax,(days[d].size-1)*RK.extraKind);
+ const wk={};Object.keys(days).forEach(d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-((t.getDay()+6)%7));const k=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());(wk[k]=wk[k]||[]).push(d)});
+ const mk=monthKey(today());let total=0,month=0,mdays=0;
+ Object.keys(days).forEach(d=>{const p=pts(d);total+=p;if(monthKey(d)===mk){month+=p;mdays++}});
+ Object.values(wk).forEach(ds=>{if(ds.length>=RK.weekDays){total+=RK.week;const last=ds.sort().at(-1);if(monthKey(last)===mk)month+=RK.week}});
+ return {month:mk,month_pts:Math.min(month,1000),month_days:Math.min(mdays,31),total_pts:Math.min(total,200000)};
+}
+let rkPer='month',rkGrp=null,rkRows=null,rkErr='',rkSent='';
+const rkCfg=()=>items.find(i=>i.id==='rank')||{on:false,nick:'',grp:''};
+const rkG=()=>rkGrp||rkCfg().grp||$('#d-sex').value||'m';
+async function rkLoad(){
+ if(!sb||!uid){rkRows=null;rkErr='';return renderRank()}
+ const col=rkPer==='month'?'month_pts':'total_pts';let qy=sb.from('ranking').select('user_id,nick,grp,month,month_pts,month_days,total_pts').eq('grp',rkG()).order(col,{ascending:false}).limit(100);
+ if(rkPer==='month')qy=qy.eq('month',monthKey(today()));
+ const {data,error}=await qy;rkErr=error?(/does not exist|schema cache|column/i.test(error.message)?'off':'net'):'';rkRows=data||[];renderRank();
+}
+async function rkSync(){
+ const c=rkCfg();if(!sb||!uid||!c.on)return;const sc={user_id:uid,nick:c.nick,grp:c.grp||'m',...rkScore()};const key=JSON.stringify(sc);if(key===rkSent)return;
+ const {error}=await sb.from('ranking').upsert(sc);if(!error){rkSent=key;if(location.hash==='#ranking')rkLoad()}
+ else if(/duplicate|unique/i.test(error.message)){$('#rk-msg').className='au-err';$('#rk-msg').textContent='Ten pseudonim jest już zajęty. Wybierz inny.'}
+}
+function renderRank(){
+ const sc=rkScore(),c=rkCfg(),g=rkG();
+ $('#rk-kpi').innerHTML=`<div class="kpi"><div class="big">${sc.month_pts}</div><span class="mut">pkt w tym miesiącu</span></div><div class="kpi"><div class="big">${sc.month_days}</div><span class="mut">dni treningowych</span></div><div class="kpi"><div class="big">${sc.total_pts}</div><span class="mut">pkt od początku</span></div>`;
+ if(!$('#rk-me').contains(document.activeElement)){$('#rk-nick').value=c.nick||'';$('#rk-sex').value=c.grp||$('#d-sex').value||'m'}
+ $('#rk-join').textContent=c.on?'Zapisz zmiany':'Dołącz do rankingu';$('#rk-leave').hidden=!c.on;
+ const tog=(sel,attr,val)=>document.querySelectorAll(sel+' button').forEach(b=>{const on=b.dataset[attr]===val;b.classList.toggle('p',on);b.setAttribute('aria-pressed',on)});
+ tog('#rk-per','per',rkPer);tog('#rk-grp','grp',g);
+ const L=$('#rk-list');
+ if(!sb||!uid){L.innerHTML='<p class="mut">Zaloguj się, żeby zobaczyć ranking.</p>';return}
+ if(rkErr==='off'){L.innerHTML='<div class="warn">Ranking nie jest jeszcze włączony na serwerze. Administrator musi uruchomić plik supabase-ranking.sql w Supabase.</div>';return}
+ if(rkErr==='net'){L.innerHTML='<p class="mut">Nie udało się pobrać rankingu. Sprawdź internet i odśwież stronę.</p>';return}
+ if(!rkRows){L.innerHTML='<p class="mut">Wczytuję ranking…</p>';return}
+ const col=rkPer==='month'?'month_pts':'total_pts';const rows=rkRows.filter(x=>x[col]>0||x.user_id===uid);
+ const who=g==='k'?'kobiet':'mężczyzn';
+ if(!rows.length){L.innerHTML=`<p class="mut">W rankingu ${who} nikt jeszcze nie zdobył punktów${rkPer==='month'?' w tym miesiącu':''}. Zapisz trening i dołącz jako pierwszy!</p>`;return}
+ const MED=['#f5b83d','#b8c2d6','#d58a4f'];
+ L.innerHTML=`<ol class="rk" aria-label="Ranking ${who}">${rows.map((x,i)=>`<li class="${x.user_id===uid?'me':''}"><span class="rkn" style="${i<3?`background:${MED[i]};color:#1d1f3a`:''}">${i+1}</span><span class="rknick">${esc(x.nick)}${x.user_id===uid?' <small>(Ty)</small>':''}</span><span class="mut rkd">${rkPer==='month'?x.month_days+' dni':''}</span><b class="rkp">${x[col]} pkt</b></li>`).join('')}</ol>`;
+}
+$('#rk-per').onclick=e=>{const b=e.target.closest('[data-per]');if(!b)return;rkPer=b.dataset.per;rkRows=null;renderRank();rkLoad()};
+$('#rk-grp').onclick=e=>{const b=e.target.closest('[data-grp]');if(!b)return;rkGrp=b.dataset.grp;rkRows=null;renderRank();rkLoad()};
+$('#rk-join').onclick=()=>{const n=$('#rk-nick').value.trim().replace(/\s+/g,' '),g=$('#rk-sex').value,m=$('#rk-msg');m.className='au-err';
+ if(!uid)return m.textContent='Najpierw się zaloguj.';
+ if(n.length<3||n.length>20)return m.textContent='Pseudonim musi mieć od 3 do 20 znaków.';
+ if(!/^[\p{L}\p{N} _.\-]+$/u.test(n))return m.textContent='Użyj tylko liter, cyfr, spacji, kropki, myślnika lub podkreślenia.';
+ rkSent='';rkGrp=g;put({kind:'rank',id:'rank',on:true,nick:n,grp:g});m.className='au-ok';m.textContent=`Jesteś w rankingu ${g==='k'?'kobiet':'mężczyzn'} jako „${n}”.`;rkSync()};
+$('#rk-leave').onclick=async()=>{const c=rkCfg();put({kind:'rank',id:'rank',on:false,nick:c.nick,grp:c.grp});rkSent='';if(sb&&uid)await sb.from('ranking').delete().eq('user_id',uid);$('#rk-msg').className='mut';$('#rk-msg').textContent='Wypisano Cię z rankingu.';rkLoad()};
+addEventListener('hashchange',()=>{if(location.hash==='#ranking')rkLoad()});
+let rkT=0;const rkLater=()=>{clearTimeout(rkT);rkT=setTimeout(rkSync,1500)};
 
 /* ---------- Push / Pull / Legs ---------- */
 const EN={'Wyciskanie leżąc':'barbell bench press','Wyciskanie hantli skos':'incline dumbbell press','Wyciskanie żołnierskie':'overhead press','Unoszenie hantli bokiem':'dumbbell lateral raise','Rozpiętki na bramie':'cable crossover','Pompki na poręczach':'chest dips','Prostowanie ramion na wyciągu':'triceps pushdown','Wyciskanie hantli siedząc':'seated dumbbell shoulder press','Wyciskanie hantli leżąc':'dumbbell bench press','Francuskie wyciskanie':'ez bar skull crusher','Wyciskanie wąskim chwytem':'close grip bench press','Pompki':'push up','Podciąganie na drążku':'pull up','Wiosłowanie sztangą':'barbell bent over row','Ściąganie drążka wyciągu':'lat pulldown','Wiosłowanie na wyciągu siedząc':'seated cable row','Face pull':'face pull','Uginanie ramion':'barbell curl','Uginanie młotkowe':'hammer curl','Wiosłowanie hantlem':'one arm dumbbell row','Szrugsy':'barbell shrug','Odwrotne rozpiętki':'reverse dumbbell fly','Martwy ciąg':'deadlift','Przysiad ze sztangą':'barbell back squat','Rumuński martwy ciąg':'romanian deadlift','Wypychanie nogami na suwnicy':'leg press','Przysiad bułgarski':'bulgarian split squat','Uginanie nóg leżąc':'lying leg curl','Prostowanie nóg na maszynie':'leg extension','Wspięcia na palce stojąc':'standing calf raise','Przysiad przedni':'front squat','Hip thrust':'barbell hip thrust','Wykroki':'dumbbell lunges','Przysiad goblet':'goblet squat'};
@@ -1651,7 +1741,7 @@ const remSave=()=>put({kind:'remind',id:'remind',on:$('#rem-on').value==='1',day
 addEventListener('hashchange',renderRemind);
 
 /* ---------- start ---------- */
-function renderAll(){renderPPL();renderPL3();renderKbHist();renderSprint();renderPlyoHist();renderWork();renderCindyHist();renderIsoHist();renderSleep();renderPhases();loadProfile();calc();renderBody();renderRemind()}
+function renderAll(){renderRank();rkLater();renderPPL();renderPL3();renderKbHist();renderSprint();renderPlyoHist();renderWork();renderCindyHist();renderIsoHist();renderSleep();renderPhases();loadProfile();calc();renderBody();renderRemind()}
 const cs=lsGet('tm_cindy',null);if(cs){c.rounds=cs.rounds||0;c.step=cs.step||0}
 route();renderEx();renderIso();renderAll();drawClock();drawCindy();iReset();
 }
