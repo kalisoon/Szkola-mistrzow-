@@ -113,6 +113,7 @@ td input{min-height:40px}
 .au-links{display:flex;flex-direction:column;gap:6px}.au-links a{color:var(--red2)}.au-links a[hidden]{display:none}
 .au-ok{color:light-dark(#1b6e2e,#6fd38a)}.au-err{color:var(--red2);font-weight:600}
 #acct[hidden]{display:none}
+.hk{background:linear-gradient(160deg,light-dark(#f4f1ff,#1d2156),var(--card))}.hk-steps{padding-left:22px;margin:10px 0}.hk-steps li{margin-bottom:8px}.hk-build{margin-top:12px}.hk-build summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.hk-build code{word-break:break-all;font-size:13px}
 .rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:10px 14px;min-height:56px}
 .rk li.me{outline:2px solid var(--yel)}.rkn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:var(--soft)}
 .rknick{flex:1 1 auto;font-weight:700;overflow-wrap:anywhere}.rkd{flex:none;font-size:13px}.rkp{flex:none;font-family:Fredoka,sans-serif;font-size:18px;color:var(--red2)}
@@ -504,9 +505,34 @@ a{color:var(--red2)}
    <div class="row" style="margin-top:10px"><button class="p" id="s-save" style="flex:0 0 auto">Zapisz noc</button><span class="mut" id="s-prev"></span></div>
    <div class="kpis" style="margin-top:20px" id="s-kpi"></div>
    <p class="mut" style="margin-top:12px">Dorośli zwykle potrzebują 7–9 godzin snu. Regeneracja po treningu siłowym dzieje się głównie w nocy.</p>
+   <div class="card hk" style="margin-top:18px" id="hk">
+    <h3>Apple Watch i Zdrowie: import jednym stuknięciem</h3>
+    <p class="mut">Na iPhonie sen z Apple Watcha (i pierścieni zapisujących do Zdrowia) przeniesiesz Skrótem. Raz go instalujesz, potem stukasz go rano i noce z ostatniego tygodnia, razem z fazami snu, same trafiają do dziennika. Dane idą prosto z telefonu do aplikacji.</p>
+    <ol class="hk-steps">
+     <li id="hk-inst"></li>
+     <li>Uruchom skrót „Sen do Szkoły mistrzów”. Za pierwszym razem pozwól mu czytać dane Snu ze Zdrowia.</li>
+     <li>Skrót otworzy tę aplikację i od razu zapisze Twoje noce.</li>
+    </ol>
+    <div class="row"><button id="hk-paste" style="flex:0 0 auto">Wklej dane ze schowka</button></div>
+    <p class="mut" id="hk-msg" role="status" style="margin-top:8px"></p>
+    <details class="hk-build"><summary>Jak samemu zbudować ten skrót (5 minut)</summary>
+     <ol>
+      <li>Otwórz aplikację <b>Skróty</b>, stuknij <b>+</b> i nazwij skrót „Sen do Szkoły mistrzów”.</li>
+      <li>Dodaj akcję <b>Znajdź próbki zdrowia</b> (Find Health Samples). Typ: <b>Sen</b>. Dodaj filtr <b>Data rozpoczęcia</b> „jest w ostatnich” <b>7 dniach</b>. Sortuj według daty rozpoczęcia.</li>
+      <li>Dodaj <b>Powtórz z każdym</b> (Repeat with Each). W środku dodaj:
+       <ul><li><b>Formatuj datę</b>: Data rozpoczęcia z „Powtórz element”, format <b>ISO 8601</b>, z czasem.</li>
+       <li>Drugie <b>Formatuj datę</b>: Data zakończenia z „Powtórz element”, też ISO 8601.</li>
+       <li><b>Tekst</b>: <code>[pierwsza data]|[druga data]|[Wartość z „Powtórz element”]</code></li></ul></li>
+      <li>Za pętlą dodaj <b>Połącz tekst</b> (Combine Text) z „Wyniki powtarzania”, separator: <b>Nowy wiersz</b>.</li>
+      <li>Dodaj <b>Zakoduj URL</b> (URL Encode), a na końcu <b>Otwórz URL</b> z adresem <code id="hk-url"></code> i zakodowanym tekstem doklejonym na końcu.</li>
+      <li>Opcjonalnie: w Skrótach w zakładce <b>Automatyzacja</b> ustaw uruchamianie skrótu codziennie rano, np. o 9:00, z opcją „Uruchom od razu”.</li>
+     </ol>
+     <p class="mut">Zamiast „Otwórz URL” możesz dać akcję <b>Kopiuj do schowka</b> (przed kodowaniem) i potem stuknąć tutaj „Wklej dane ze schowka”.</p>
+    </details>
+   </div>
    <div class="card" style="margin-top:18px" id="imp">
-    <h3>Zegarek lub pierścień</h3>
-    <p class="mut">Przeglądarka nie ma dostępu do Apple Zdrowie ani Health Connect, bo te dane są zamknięte w telefonie. Dlatego eksportujesz sen z aplikacji urządzenia do pliku i wczytujesz go tutaj. Noce z pliku trafiają do dziennika, a ten sam dzień jest nadpisywany, więc import możesz powtarzać np. co tydzień.</p>
+    <h3>Zegarek lub pierścień (z pliku)</h3>
+    <p class="mut">Dla innych urządzeń (i jako zapasowa droga dla Apple) eksportujesz sen z aplikacji urządzenia do pliku i wczytujesz go tutaj. Noce z pliku trafiają do dziennika, a ten sam dzień jest nadpisywany, więc import możesz powtarzać np. co tydzień.</p>
     <label for="dev">Twoje urządzenie</label>
     <select id="dev"></select>
     <ol id="dev-steps" style="padding-left:22px;margin:12px 0"></ol>
@@ -721,7 +747,7 @@ async function onLogin(user){
   const extra=items.filter(x=>!ids.has(x.id)).concat(old?old.filter(x=>!ids.has(x.id)):[]);
   if(extra.length)await sb.from('items').upsert(extra.map(x=>({user_id:uid,id:x.id,data:x})));
   if(old)localStorage.removeItem('tm_items');
-  items=remote.concat(extra.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i));persist();renderAll();syncMsg('Zapis: Twoje konto');if(location.hash==='#ranking')rkLoad();
+  items=remote.concat(extra.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i));persist();renderAll();syncMsg('Zapis: Twoje konto');if(location.hash==='#ranking')rkLoad();hkPending();
  }catch(e){syncMsg('Brak połączenia, dane z tej przeglądarki')}
 }
 function onLogout(){uid=null;items=[];renderAll();$('#acct').hidden=true;authMode('in');$('#auth').hidden=false}
@@ -772,7 +798,7 @@ if(sb){
   if(ses&&ses.user&&ses.user.id!==uid&&amode!=='newpw')setTimeout(()=>onLogin(ses.user));
  });
  sb.auth.getSession().then(({data})=>{if(!data.session){$('#auth').hidden=false;authMode('in')}});
-}else{items=lsGet('tm_items',[]);uid=null;syncMsg('Zapis: ta przeglądarka (brak konfiguracji konta)');$('#auth').hidden=true}
+}else{setTimeout(()=>hkPending());items=lsGet('tm_items',[]);uid=null;syncMsg('Zapis: ta przeglądarka (brak konfiguracji konta)');$('#auth').hidden=true}
 
 /* ---------- routing ---------- */
 const views=['trening','cindy','izometria','sprint','plyometria','kettle','sen','dieta','pomiary','ranking'];
@@ -1459,6 +1485,35 @@ function doImport(list){
  $('#imp-msg').textContent=`Zaimportowano ${noc(list.length)} z: ${src}.`;
 }
 $('#imp-prev').onclick=e=>{if(e.target.id==='imp-go')doImport(pending);if(e.target.id==='imp-90')doImport(pending.filter(x=>daysAgo(x.date)<90))};
+
+
+/* ---------- Apple Zdrowie przez Skrót ---------- */
+const HK_BASE=location.origin+location.pathname+'#sen?hk=';
+function hkStage(v){v=String(v||'').toLowerCase();
+ if(/in bed|w łóżku|w lozku|inbed/.test(v))return null;
+ if(/awake|przebudz|czuwan|wybudz/.test(v))return 'A';
+ if(/deep|głęb|gleb/.test(v))return 'D';
+ if(/rem/.test(v))return 'R';
+ if(/core|podstaw|rdzeń|rdzen|lekk|light/.test(v))return 'C';
+ return 'U'}
+function parseHK(t){const out=[];String(t||'').replace(/\r/g,'').split(/\n+/).forEach(l=>{l=l.trim();if(!l)return;const p=l.split(/\s*[|;\t]\s*/);if(p.length<3)return;
+ const st=hkStage(p.slice(2).join(' '));if(!st)return;const s=parseT(p[0]),e=parseT(p[1]);if(s&&e&&e>s&&e-s<20*36e5)out.push({s,e,dur:null,q:null,stg:st})});return out}
+function hkImport(text,how){
+ const rows=parseHK(text),ns=nights(rows),m=$('#hk-msg');
+ if(!ns.length){m.className='au-err';m.textContent='Nie znalazłem danych snu. Sprawdź, czy skrót czyta „Sen” z ostatnich dni i czy Apple Watch był w nocy na ręce.';return 0}
+ $('#dev').value='apple';doImport(ns);m.className='au-ok';
+ m.textContent=`Gotowe: zapisano ${noc(ns.length)} z Apple Zdrowie (${fmtD(ns[0].date)} – ${fmtD(ns[ns.length-1].date)})${how?' '+how:''}.`;
+ $('#imp-msg').textContent='';return ns.length}
+$('#hk-url').textContent=HK_BASE;
+$('#hk-inst').innerHTML=CFG.shortcut?`<a class="btn y" href="${esc(CFG.shortcut)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Zainstaluj skrót „Sen do Szkoły mistrzów” ↗</a> <span class="mut">(otwiera się w aplikacji Skróty)</span>`:'Zainstaluj skrót „Sen do Szkoły mistrzów”. Gotowy link do instalacji pojawi się tutaj, a do tego czasu możesz zbudować skrót sam (instrukcja niżej).';
+$('#hk-paste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+ if(!t){t=prompt('Wklej tutaj dane skopiowane przez skrót:')||''}
+ if(t)hkImport(t,'ze schowka')};
+// dane przekazane w adresie (#sen?hk=...) - zostają w przeglądarce, nie trafiają na serwer strony
+{const h=location.hash;if(h.startsWith('#sen?hk=')){let t='';try{t=decodeURIComponent(h.slice(8))}catch(e){t=h.slice(8)}
+ try{sessionStorage.setItem('tm_hk',t)}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#sen')}}
+function hkPending(){let t=null;try{t=sessionStorage.getItem('tm_hk');sessionStorage.removeItem('tm_hk')}catch(e){}
+ if(t){location.hash='#sen';hkImport(t,'przez Skrót');$('#hk')?.scrollIntoView?.({block:'start'})}}
 
 /* ---------- cykle i fazy snu ---------- */
 const PHC={'1':['N1','#ffe680',30],'2':['N2','#ff9f43',60],'C':['Lekki (N1/N2)','#ff9f43',60],'3':['N3','#c8102e',100],'D':['Głęboki N3','#c8102e',100],'R':['REM','#1e88e5',45],'A':['Wybudzenie','#9e9e9e',12]};
