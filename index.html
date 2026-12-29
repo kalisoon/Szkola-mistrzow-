@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Szkoła mistrzów</title>
 <meta name="claude:search" content="Aplikacja do treningu siłowego: dziennik ćwiczeń z seriami, powtórzeniami i ciężarem, programy trójboju (przysiad, wyciskanie, martwy ciąg) na siłę i moc, timer AMRAP 20 minut z licznikiem rund i skalowaniem ruchów oraz timer interwałowy treningu izometrycznego dla lekkoatletów i zakładka sprintu ze zdjęciami podbiegów, wieloskoków i skoków jednonóż, planem tygodnia i dziennikiem czasów, zakładka treningu z kettlami (siła, moc, EMOM z timerem, domyślnie 20 kg), zakładka plyometrii z planami dla trzech poziomów i licznikiem kontaktów z podłożem. Zawiera też okno żywieniowe (post przerywany 16:8) z licznikiem, licznik wypitej wody, pomiary ciała z wykresem postępu i cotygodniowym przypomnieniem (masa, obwody, tkanka tłuszczowa), dziennik jedzenia jak licznik kalorii (posiłki, baza produktów, kalorie liczone z makroskładników), dziennik snu z wykresem cykli i faz (N1, N2, N3, REM) oraz importem z zegarków i pierścieni (Apple Zdrowie, Samsung Health, Garmin, Oura, Fitbit, Whoop) oraz kalkulator kalorii, makro- i mikroskładników dla kobiet i mężczyzn. Każde ćwiczenie ma zdjęcie pozycji startowej i końcowej. Czerwono-biały, sportowy wygląd jak tablica na siłowni.">
@@ -220,6 +221,7 @@ a{color:var(--red2)}
    <h3>Moje konto</h3>
    <p class="mut" style="margin:0">Zalogowano jako</p><p id="acct-mail" style="margin:0 0 4px;font-weight:600;word-break:break-all"></p>
    <p id="sync" class="mut" style="margin:0 0 8px;font-size:13px">Zapis: Twoje konto</p>
+   <p class="mut" style="margin:0 0 8px;font-size:12px">Wersja aplikacji: <span id="app-ver"></span></p>
    <form id="acct-pw" novalidate><label for="acct-p1">Nowe hasło</label><input id="acct-p1" type="password" autocomplete="new-password"><label for="acct-p2">Powtórz nowe hasło</label><input id="acct-p2" type="password" autocomplete="new-password"><button type="submit" class="btn">Zmień hasło</button><p id="acct-msg" role="status" style="margin:0"></p></form>
    <button id="acct-out" type="button" class="btn y">Wyloguj się</button>
   </div></div></div>
@@ -1486,6 +1488,16 @@ function doImport(list){
 }
 $('#imp-prev').onclick=e=>{if(e.target.id==='imp-go')doImport(pending);if(e.target.id==='imp-90')doImport(pending.filter(x=>daysAgo(x.date)<90))};
 
+
+
+/* ---------- automatyczna aktualizacja ---------- */
+const APP_VER='2026.12.29-1';$('#app-ver').textContent=APP_VER;
+async function verCheck(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
+ if(v&&v!==APP_VER){const k='tm_ver_reload';if(sessionStorage.getItem(k)===v)return;sessionStorage.setItem(k,v);
+  const busy=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(busy){$('#rem-banner').hidden=false;$('#rem-banner').innerHTML='<div class="remb"><b style="flex:1">Jest nowa wersja aplikacji.</b><button class="y" id="ver-go">Odśwież</button></div>';$('#ver-go').onclick=()=>location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}
+  else location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}catch(e){}}
+verCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck()});
 
 /* ---------- Apple Zdrowie przez Skrót ---------- */
 const HK_BASE=location.origin+location.pathname+'#sen?hk=';
