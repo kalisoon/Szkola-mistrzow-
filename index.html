@@ -890,7 +890,7 @@ function renderYoga(){
  $('#yg-ch').innerHTML=`<button class="s ${ygSel<0?'p':''}" data-c="-1" aria-pressed="${ygSel<0}">Wszystkie</button>`+YCH.map((c,i)=>`<button class="s ${ygSel===i?'p':''}" data-c="${i}" aria-pressed="${ygSel===i}"><i class="ygdot" style="background:${c[2]}"></i>${c[0][0].toUpperCase()+c[0].slice(1)}</button>`).join('');
  const list=ygSel<0?YCH.map((c,i)=>i):[ygSel];
  $('#yg-list').innerHTML=list.map(i=>{const c=YCH[i];return `<div class="card ygc" style="margin-bottom:14px;border-top:5px solid ${c[2]}"><h3><i class="ygdot" style="background:${c[2]}"></i>Czakra ${c[0]} <small class="mut" style="font-weight:600">${c[1]}</small></h3><p class="mut">${c[3]}</p>
- <div class="atlas">${c[4].map(k=>{const y=YP[k];return `<div class="tile">${YPH[k]?`<img class="exi ygp" loading="lazy" src="img/yoga/${k}.jpg" alt="${esc(y[0])}: zdjęcie pozycji">`:`<a class="ygph" href="${ytY(k)}" target="_blank" rel="noopener"><span class="play">▶</span><span>Zobacz pozycję na YouTube</span></a>`}<b>${esc(y[0])}</b> <span class="mut" style="font-size:13px">${esc(y[1])}</span><p style="font-size:14px;margin:6px 0">${esc(y[2])}</p><a href="${ytY(k)}" target="_blank" rel="noopener" style="font-size:13px">Zobacz na YouTube ↗</a></div>`}).join('')}</div>
+ <div class="atlas">${c[4].map(k=>{const y=YP[k];return `<div class="tile">${YPH[k]?`<img class="exi ygp" loading="lazy" src="img/yoga/${k}.jpg" alt="${esc(y[0])}: zdjęcie pozycji">`:`<div class="ygph" role="img" aria-label="${esc(y[0])}: zdjęcie w przygotowaniu"><span>Zdjęcie w przygotowaniu</span></div>`}<b>${esc(y[0])}</b> <span class="mut" style="font-size:13px">${esc(y[1])}</span><p style="font-size:14px;margin:6px 0">${esc(y[2])}</p></div>`}).join('')}</div>
  <button class="s" data-run="${i}" style="margin-top:10px">Ćwicz tę czakrę z minutnikiem</button></div>`}).join('');
  const hs=kind('yoga').sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,10);
  $('#yg-hist').innerHTML=hs.length?hs.map(h=>`<div class="hist" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>${fmtD(h.date)}</b> · ${esc(h.what)} · ${h.poses} pozycji, ${h.min} min</span><button class="s" data-ydel="${esc(h.id)}">Usuń</button></div>`).join(''):'<p class="mut">Ukończone sesje zapiszą się tutaj i dadzą punkty w rankingu.</p>';
@@ -1583,7 +1583,7 @@ $('#imp-prev').onclick=e=>{if(e.target.id==='imp-go')doImport(pending);if(e.targ
 
 
 /* ---------- automatyczna aktualizacja ---------- */
-const APP_VER='2026.12.29-4';$('#app-ver').textContent=APP_VER;
+const APP_VER='2026.12.29-5';$('#app-ver').textContent=APP_VER;
 async function verCheck(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
  if(v&&v!==APP_VER){const k='tm_ver_reload';if(sessionStorage.getItem(k)===v)return;sessionStorage.setItem(k,v);
   const busy=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
