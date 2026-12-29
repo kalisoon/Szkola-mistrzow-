@@ -114,6 +114,7 @@ td input{min-height:40px}
 .au-links{display:flex;flex-direction:column;gap:6px}.au-links a{color:var(--red2)}.au-links a[hidden]{display:none}
 .au-ok{color:light-dark(#1b6e2e,#6fd38a)}.au-err{color:var(--red2);font-weight:600}
 #acct[hidden]{display:none}
+.ygdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:0}.ygi{background:#fbf7ef;aspect-ratio:3/2;object-fit:contain}.ygpair{display:grid;gap:6px;margin-bottom:8px}.ygpair:not(.two) .ygi{max-width:240px;justify-self:center}.ygpair.two{grid-template-columns:1fr 1fr}.ygpair .exi{margin:0}.ygp{aspect-ratio:3/2;object-fit:cover;height:100%}#yg-img:not([src]){display:none!important}
 .hk{background:linear-gradient(160deg,light-dark(#f4f1ff,#1d2156),var(--card))}.hk-steps{padding-left:22px;margin:10px 0}.hk-steps li{margin-bottom:8px}.hk-build{margin-top:12px}.hk-build summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.hk-build code{word-break:break-all;font-size:13px}
 .rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:10px 14px;min-height:56px}
 .rk li.me{outline:2px solid var(--yel)}.rkn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka,sans-serif;background:var(--soft)}
@@ -227,7 +228,7 @@ a{color:var(--red2)}
    <button id="acct-out" type="button" class="btn y">Wyloguj się</button>
   </div></div></div>
  <nav id="nav">
-  <a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/></svg>Trening siłowy</a><a href="#cindy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Cindy · AMRAP 20</a><a href="#izometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11M4 20h16"/></svg>Izometria</a><a href="#sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a2 2 0 1 0 0 .1M9 21l3-6 3 2v4M6 12l3-3 4 1 3 3 3-1"/></svg>Sprint</a><a href="#plyometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 16V4M7 9l5-5 5 5"/></svg>Plyometria</a><a href="#kettle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0M7 9h10l1 3a6 6 0 1 1-12 0z"/></svg>Kettle</a><a href="#sen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Sen</a><a href="#dieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 6 4 10 7 10s7-4 7-10c0-5-5-6-7-3zM12 7c0-2 1-4 3-4"/></svg>Dieta</a><a href="#pomiary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Pomiary</a><a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Ranking</a>
+  <a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/></svg>Trening siłowy</a><a href="#cindy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Cindy · AMRAP 20</a><a href="#izometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V9a5 5 0 0 1 10 0v11M4 20h16"/></svg>Izometria</a><a href="#sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a2 2 0 1 0 0 .1M9 21l3-6 3 2v4M6 12l3-3 4 1 3 3 3-1"/></svg>Sprint</a><a href="#plyometria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 16V4M7 9l5-5 5 5"/></svg>Plyometria</a><a href="#kettle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0M7 9h10l1 3a6 6 0 1 1-12 0z"/></svg>Kettle</a><a href="#joga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M5 10l7 3 7-3M8 20l4-7 4 7M6 20h12"/></svg>Joga</a><a href="#sen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Sen</a><a href="#dieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 6 4 10 7 10s7-4 7-10c0-5-5-6-7-3zM12 7c0-2 1-4 3-4"/></svg>Dieta</a><a href="#pomiary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Pomiary</a><a href="#ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Ranking</a>
  </nav>
 </div></header>
 
@@ -573,6 +574,31 @@ a{color:var(--red2)}
  </details>
 </section>
 
+<section id="v-joga" hidden>
+ <div class="grid">
+  <div>
+   <h2>Joga: 7 czakr</h2>
+   <p class="mut">28 pozycji w 7 grupach, po 4 na każdą czakrę. Każdą pozycję trzymaj spokojnie przez 5–8 oddechów (około 30–60 s), oddychając nosem. Joga poprawia mobilność, równowagę i pomaga się wyciszyć po treningu.</p>
+   <div class="chips" id="yg-ch"></div>
+   <div id="yg-list" style="margin-top:12px"></div>
+   <div class="warn" style="margin-top:16px">Nie wchodź w ból. Przy problemach z szyją, kręgosłupem lub w ciąży pomiń pług i wielbłąda, a lotos zastąp łatwym siadem, jeśli bolą kolana. Czakry to pojęcie z tradycji jogi, a nie z medycyny.</div>
+  </div>
+  <div>
+   <div class="clock" id="yg-clock">
+    <div class="ph" id="yg-ph">Sesja prowadzona</div>
+    <img id="yg-img" alt="" style="width:100%;max-width:320px;background:#fbf7ef;border-radius:16px;margin:10px auto;display:block">
+    <div style="font:600 22px Fredoka,sans-serif" id="yg-name">Wybierz czakrę albo całą sesję</div>
+    <div class="big" id="yg-t">0:40</div>
+    <div class="row"><select id="yg-dur" class="kbsel" style="color:#1d1f3a"><option value="30">30 s</option><option value="40" selected>40 s</option><option value="60">60 s</option></select><button class="y" id="yg-go">Start</button><button id="yg-skip">Dalej</button><button id="yg-stop">Stop</button></div>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <h3>Historia jogi</h3>
+    <div id="yg-hist"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="v-ranking" hidden>
  <div class="grid">
   <div>
@@ -804,7 +830,7 @@ if(sb){
 }else{setTimeout(()=>hkPending());items=lsGet('tm_items',[]);uid=null;syncMsg('Zapis: ta przeglądarka (brak konfiguracji konta)');$('#auth').hidden=true}
 
 /* ---------- routing ---------- */
-const views=['trening','cindy','izometria','sprint','plyometria','kettle','sen','dieta','pomiary','ranking'];
+const views=['trening','cindy','izometria','sprint','plyometria','kettle','joga','sen','dieta','pomiary','ranking'];
 function route(){
  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'trening';
  views.forEach(n=>$('#v-'+n).hidden=n!==v);
@@ -820,9 +846,74 @@ const IMGN={lyd:'Na zdjęciu wersja z prostym kolanem. W izometrii lekko ugnij k
 const pic=(k,alt)=>IMG[k]?`<img class="exi" loading="lazy" src="img/${IMG[k]}.jpg" alt="${esc(alt||k)}: pozycja startowa i końcowa">`:'';
 
 
+
+/* ---------- joga: 7 czakr ---------- */
+const YP={child:['Pozycja dziecka','Balasana','Kolana szeroko, pośladki na piętach, czoło na macie, ręce wyciągnięte przed siebie.'],
+ staff:['Kij','Dandasana','Siedź prosto, nogi razem i proste, stopy flex, dłonie przy biodrach.'],
+ garland:['Girlanda','Malasana','Głęboki przysiad, pięty na podłodze, łokcie rozpychają kolana, dłonie razem.'],
+ warrior2:['Wojownik II','Virabhadrasana II','Szeroki rozkrok, przednie kolano nad kostką, ręce w linii, wzrok nad przednią dłonią.'],
+ reclined:['Leżący kąt związany','Supta Baddha Konasana','Leż na plecach, stopy razem, kolana opadają na boki. Rozluźnij biodra.'],
+ cobra:['Kobra','Bhujangasana','Leż na brzuchu, dłonie pod barkami, unieś klatkę, łokcie lekko ugięte, barki z dala od uszu.'],
+ locust:['Szarańcza','Salabhasana','Na brzuchu unieś klatkę, ręce i nogi. Szyja długa, wzrok w dół.'],
+ lowlunge:['Niski wykrok','Anjaneyasana','Tylne kolano na macie, biodra w dół i do przodu, ręce w górę.'],
+ kneeschest:['Kolana do klatki','Apanasana','Leż na plecach i przyciągnij kolana do klatki. Możesz się lekko kołysać.'],
+ camel:['Wielbłąd','Ustrasana','Klęk, biodra do przodu, dłonie na piętach, klatka do góry. Szyję prowadź ostrożnie.'],
+ bow:['Łuk','Dhanurasana','Na brzuchu chwyć kostki i unieś klatkę oraz uda, wypychając stopy w dłonie.'],
+ plank:['Deska','Phalakasana','Dłonie pod barkami, ciało w jednej linii od głowy do pięt, brzuch napięty.'],
+ sphinx:['Sfinks','Salamba Bhujangasana','Na brzuchu, łokcie pod barkami, przedramiona na macie, klatka do przodu.'],
+ updog:['Pies z głową w górę','Urdhva Mukha Svanasana','Ręce proste, uda nad matą, klatka otwarta, grzbiety stóp na macie.'],
+ warrior1:['Wojownik I','Virabhadrasana I','Przednie kolano zgięte, tylna noga prosta, biodra przodem, ręce w górę.'],
+ dancer:['Tancerz','Natarajasana','Stań na jednej nodze, złap drugą stopę z tyłu i pochyl się, druga ręka do przodu.'],
+ bridge:['Most','Setu Bandha Sarvangasana','Leż na plecach, stopy na macie, unieś biodra, ręce wzdłuż ciała.'],
+ easy:['Łatwy siad','Sukhasana','Siad skrzyżny, plecy proste, dłonie na kolanach, spokojny oddech.'],
+ cow:['Krowa','Bitilasana','Klęk podparty, na wdechu brzuch w dół, klatka i wzrok do przodu. Łącz z kotem: 8 razy.'],
+ cat:['Kot','Marjaryasana','Klęk podparty, na wydechu zaokrąglij plecy i opuść głowę.'],
+ downdog:['Pies z głową w dół','Adho Mukha Svanasana','Biodra wysoko, ręce i plecy w jednej linii, pięty do maty, kolana mogą być lekko ugięte.'],
+ twist:['Wykrok ze skrętem','Parivrtta Anjaneyasana','Z wykroku złóż dłonie i oprzyj łokieć o zewnętrzną stronę przedniego kolana. Skręcaj klatkę.'],
+ lotus:['Lotos','Padmasana','Stopy na przeciwnych udach, plecy proste. Jeśli bolą kolana, zostań w łatwym siadzie.'],
+ fold:['Skłon w siadzie','Paschimottanasana','Z siadu prostego pochyl się z prostymi plecami do stóp. Prowadź klatkę, nie głowę.'],
+ plow:['Pług','Halasana','Z leżenia przenieś nogi za głowę, stopy na macie, ręce na macie. Nie obracaj głowy.'],
+ rabbit:['Królik','Sasangasana','Z siadu na piętach połóż czubek głowy na macie przy kolanach, trzymaj pięty, biodra w górę.']};
+const YPH={child:1,cat:1,kneeschest:1,lowlunge:1,bridge:1,plank:1};
+const YEN={child:'child pose',staff:'staff pose dandasana',garland:'garland pose malasana',warrior2:'warrior 2 pose',reclined:'reclined bound angle pose',cobra:'cobra pose',locust:'locust pose',lowlunge:'low lunge anjaneyasana',kneeschest:'knees to chest pose apanasana',camel:'camel pose',bow:'bow pose',plank:'plank pose yoga',sphinx:'sphinx pose',updog:'upward facing dog',warrior1:'warrior 1 pose',dancer:'dancer pose',bridge:'bridge pose yoga',easy:'easy pose sukhasana',cow:'cat cow pose',cat:'cat cow pose',downdog:'downward facing dog',twist:'twisted low lunge',lotus:'lotus pose',fold:'seated forward fold',plow:'plow pose halasana',rabbit:'rabbit pose sasangasana'};
+const YCH=[['korzenia','Muladhara','#e0393e','uziemienie, stabilność, poczucie bezpieczeństwa',['child','staff','garland','warrior2']],
+ ['sakralna','Svadhisthana','#f28c28','kreatywność, płynność, radość',['reclined','cobra','locust','lowlunge']],
+ ['splotu słonecznego','Manipura','#f5c518','pewność siebie, siła woli',['kneeschest','camel','bow','plank']],
+ ['serca','Anahata','#3fae49','współczucie, relacje, równowaga',['sphinx','updog','warrior1','dancer']],
+ ['gardła','Vishuddha','#2b8be6','ekspresja, szczerość, komunikacja',['bridge','easy','cow','cat']],
+ ['trzeciego oka','Ajna','#4b47c9','intuicja, wgląd, jasność umysłu',['child','locust','downdog','twist']],
+ ['korony','Sahasrara','#9b4fd1','świadomość, obecność, spokój',['lotus','fold','plow','rabbit']]];
+let ygSel=lsGet('tm_yoga_ch',-1);
+const ygImg=k=>`img/yoga/${k}.svg`;
+const ytY=k=>'https://www.youtube.com/results?search_query='+encodeURIComponent(YEN[k]+' tutorial');
+function renderYoga(){
+ $('#yg-ch').innerHTML=`<button class="s ${ygSel<0?'p':''}" data-c="-1" aria-pressed="${ygSel<0}">Wszystkie</button>`+YCH.map((c,i)=>`<button class="s ${ygSel===i?'p':''}" data-c="${i}" aria-pressed="${ygSel===i}"><i class="ygdot" style="background:${c[2]}"></i>${c[0][0].toUpperCase()+c[0].slice(1)}</button>`).join('');
+ const list=ygSel<0?YCH.map((c,i)=>i):[ygSel];
+ $('#yg-list').innerHTML=list.map(i=>{const c=YCH[i];return `<div class="card ygc" style="margin-bottom:14px;border-top:5px solid ${c[2]}"><h3><i class="ygdot" style="background:${c[2]}"></i>Czakra ${c[0]} <small class="mut" style="font-weight:600">${c[1]}</small></h3><p class="mut">${c[3]}</p>
+ <div class="atlas">${c[4].map(k=>{const y=YP[k];return `<div class="tile"><div class="ygpair${YPH[k]?' two':''}"><img class="exi ygi" loading="lazy" src="${ygImg(k)}" alt="${esc(y[0])}: ilustracja pozycji">${YPH[k]?`<img class="exi ygp" loading="lazy" src="img/yoga/${k}.jpg" alt="${esc(y[0])}: zdjęcie">`:''}</div><b>${esc(y[0])}</b> <span class="mut" style="font-size:13px">${esc(y[1])}</span><p style="font-size:14px;margin:6px 0">${esc(y[2])}</p><a href="${ytY(k)}" target="_blank" rel="noopener" style="font-size:13px">Zobacz na YouTube ↗</a></div>`}).join('')}</div>
+ <button class="s" data-run="${i}" style="margin-top:10px">Ćwicz tę czakrę z minutnikiem</button></div>`}).join('');
+ const hs=kind('yoga').sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,10);
+ $('#yg-hist').innerHTML=hs.length?hs.map(h=>`<div class="hist" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>${fmtD(h.date)}</b> · ${esc(h.what)} · ${h.poses} pozycji, ${h.min} min</span><button class="s" data-ydel="${esc(h.id)}">Usuń</button></div>`).join(''):'<p class="mut">Ukończone sesje zapiszą się tutaj i dadzą punkty w rankingu.</p>';
+}
+let yg={q:[],i:0,left:0,run:false,tm:0,what:'',done:0};
+function ygShow(){const k=yg.q[yg.i];$('#yg-t').textContent=Math.floor(yg.left/60)+':'+pad(yg.left%60);
+ if(k){$('#yg-img').src=ygImg(k);$('#yg-img').alt=YP[k][0];$('#yg-name').textContent=YP[k][0];$('#yg-ph').textContent=`${yg.what} · pozycja ${yg.i+1} z ${yg.q.length}`}}
+function ygStart(idx){const ch=idx<0?YCH:[YCH[idx]];yg.q=ch.flatMap(c=>c[4]);yg.what=idx<0?'Wszystkie czakry':'Czakra '+YCH[idx][0];yg.i=0;yg.done=0;yg.left=+$('#yg-dur').value;yg.run=true;$('#yg-go').textContent='Pauza';ygShow();clearInterval(yg.tm);yg.tm=setInterval(ygTick,1000);$('#yg-clock')?.scrollIntoView?.({block:'center'})}
+function ygNext(){yg.done=Math.max(yg.done,yg.i+1);yg.i++;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+ if(yg.i>=yg.q.length){clearInterval(yg.tm);yg.run=false;$('#yg-go').textContent='Start';$('#yg-name').textContent='Sesja ukończona. Brawo!';$('#yg-ph').textContent=yg.what;ygSave();return}
+ yg.left=+$('#yg-dur').value;ygShow()}
+function ygTick(){if(!yg.run)return;yg.left--;if(yg.left<=0)ygNext();else ygShow()}
+function ygSave(){if(!yg.done)return;put({kind:'yoga',date:today(),what:yg.what,poses:yg.done,min:Math.max(1,Math.round(yg.done*+$('#yg-dur').value/60))});yg.done=0}
+$('#yg-ch').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;ygSel=+b.dataset.c;lsSet('tm_yoga_ch',ygSel);renderYoga()};
+$('#yg-list').onclick=e=>{const b=e.target.closest('[data-run]');if(b)ygStart(+b.dataset.run)};
+$('#yg-hist').onclick=e=>{const b=e.target.closest('[data-ydel]');if(b)del(b.dataset.ydel)};
+$('#yg-go').onclick=()=>{if(!yg.q.length)return ygStart(ygSel);yg.run=!yg.run;$('#yg-go').textContent=yg.run?'Pauza':'Start';if(yg.run&&!yg.tm)yg.tm=setInterval(ygTick,1000)};
+$('#yg-skip').onclick=()=>{if(yg.q.length&&yg.i<yg.q.length)ygNext()};
+$('#yg-stop').onclick=()=>{clearInterval(yg.tm);yg.tm=0;yg.run=false;ygSave();yg.q=[];$('#yg-go').textContent='Start';$('#yg-name').textContent='Wybierz czakrę albo całą sesję';$('#yg-ph').textContent='Sesja prowadzona';$('#yg-img').removeAttribute('src');yg.left=+$('#yg-dur').value;$('#yg-t').textContent=Math.floor(yg.left/60)+':'+pad(yg.left%60)};
+
 /* ---------- ranking (kobiety / mężczyźni) ---------- */
-const RK={day:10,extraKind:5,extraMax:10,week:20,weekDays:3,kinds:['workout','cindy','iso','sprint','plyo','kb']};
-$('#rk-rules').innerHTML=`<li><b>${RK.day} pkt</b> za każdy dzień z treningiem (siłowy, Cindy, izometria, sprint, plyometria, kettle).</li><li><b>+${RK.extraKind} pkt</b> za każdy kolejny rodzaj treningu tego samego dnia, najwyżej +${RK.extraMax}.</li><li><b>+${RK.week} pkt</b> za tydzień (pon–nd) z co najmniej ${RK.weekDays} dniami treningowymi.</li><li>Ranking miesięczny zaczyna się od zera 1. dnia każdego miesiąca.</li>`;
+const RK={day:10,extraKind:5,extraMax:10,week:20,weekDays:3,kinds:['workout','cindy','iso','sprint','plyo','kb','yoga']};
+$('#rk-rules').innerHTML=`<li><b>${RK.day} pkt</b> za każdy dzień z treningiem (siłowy, Cindy, izometria, sprint, plyometria, kettle, joga).</li><li><b>+${RK.extraKind} pkt</b> za każdy kolejny rodzaj treningu tego samego dnia, najwyżej +${RK.extraMax}.</li><li><b>+${RK.week} pkt</b> za tydzień (pon–nd) z co najmniej ${RK.weekDays} dniami treningowymi.</li><li>Ranking miesięczny zaczyna się od zera 1. dnia każdego miesiąca.</li>`;
 const monthKey=d=>d.slice(0,7);
 function rkScore(){
  const days={};RK.kinds.forEach(k=>kind(k).forEach(x=>{if(x.date)(days[x.date]=days[x.date]||new Set()).add(k)}));
@@ -1492,7 +1583,7 @@ $('#imp-prev').onclick=e=>{if(e.target.id==='imp-go')doImport(pending);if(e.targ
 
 
 /* ---------- automatyczna aktualizacja ---------- */
-const APP_VER='2026.12.29-2';$('#app-ver').textContent=APP_VER;
+const APP_VER='2026.12.29-3';$('#app-ver').textContent=APP_VER;
 async function verCheck(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
  if(v&&v!==APP_VER){const k='tm_ver_reload';if(sessionStorage.getItem(k)===v)return;sessionStorage.setItem(k,v);
   const busy=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -1809,7 +1900,7 @@ const remSave=()=>put({kind:'remind',id:'remind',on:$('#rem-on').value==='1',day
 addEventListener('hashchange',renderRemind);
 
 /* ---------- start ---------- */
-function renderAll(){renderRank();rkLater();renderPPL();renderPL3();renderKbHist();renderSprint();renderPlyoHist();renderWork();renderCindyHist();renderIsoHist();renderSleep();renderPhases();loadProfile();calc();renderBody();renderRemind()}
+function renderAll(){renderYoga();renderRank();rkLater();renderPPL();renderPL3();renderKbHist();renderSprint();renderPlyoHist();renderWork();renderCindyHist();renderIsoHist();renderSleep();renderPhases();loadProfile();calc();renderBody();renderRemind()}
 const cs=lsGet('tm_cindy',null);if(cs){c.rounds=cs.rounds||0;c.step=cs.step||0}
 route();renderEx();renderIso();renderAll();drawClock();drawCindy();iReset();
 }
