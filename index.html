@@ -875,7 +875,7 @@ const YP={child:['Pozycja dziecka','Balasana','Kolana szeroko, pośladki na pię
  fold:['Skłon w siadzie','Paschimottanasana','Z siadu prostego pochyl się z prostymi plecami do stóp. Prowadź klatkę, nie głowę.'],
  plow:['Pług','Halasana','Z leżenia przenieś nogi za głowę, stopy na macie, ręce na macie. Nie obracaj głowy.'],
  rabbit:['Królik','Sasangasana','Z siadu na piętach połóż czubek głowy na macie przy kolanach, trzymaj pięty, biodra w górę.']};
-const YPH={child:1,staff:1,garland:1,cat:1,kneeschest:1,lowlunge:1,bridge:1,plank:1,bow:1,camel:1,cobra:1,locust:1,dancer:1};
+const YPH={child:1,staff:1,garland:1,cat:1,kneeschest:1,lowlunge:1,bridge:1,plank:1,bow:1,camel:1,cobra:1,locust:1,dancer:1,warrior2:1,reclined:1};
 const YEN={child:'child pose',staff:'staff pose dandasana',garland:'garland pose malasana',warrior2:'warrior 2 pose',reclined:'reclined bound angle pose',cobra:'cobra pose',locust:'locust pose',lowlunge:'low lunge anjaneyasana',kneeschest:'knees to chest pose apanasana',camel:'camel pose',bow:'bow pose',plank:'plank pose yoga',sphinx:'sphinx pose',updog:'upward facing dog',warrior1:'warrior 1 pose',dancer:'dancer pose',bridge:'bridge pose yoga',easy:'easy pose sukhasana',cow:'cat cow pose',cat:'cat cow pose',downdog:'downward facing dog',twist:'twisted low lunge',lotus:'lotus pose',fold:'seated forward fold',plow:'plow pose halasana',rabbit:'rabbit pose sasangasana'};
 const YCH=[['korzenia','Muladhara','#e0393e','uziemienie, stabilność, poczucie bezpieczeństwa',['child','staff','garland','warrior2']],
  ['sakralna','Svadhisthana','#f28c28','kreatywność, płynność, radość',['reclined','cobra','locust','lowlunge']],
@@ -1584,7 +1584,7 @@ $('#imp-prev').onclick=e=>{if(e.target.id==='imp-go')doImport(pending);if(e.targ
 
 
 /* ---------- automatyczna aktualizacja ---------- */
-const APP_VER='2026.12.29-6';$('#app-ver').textContent=APP_VER;
+const APP_VER='2026.12.30-1';$('#app-ver').textContent=APP_VER;
 async function verCheck(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {v}=await r.json();
  if(v&&v!==APP_VER){const k='tm_ver_reload';if(sessionStorage.getItem(k)===v)return;sessionStorage.setItem(k,v);
   const busy=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
